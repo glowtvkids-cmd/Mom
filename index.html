@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 причин, почему Вы — самая лучшая мама</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #f8eff7;
+      --bg-mid: #efe6f7;
+      --bg-bot: #e6ddf4;
+      --rose: #e3a7c0;
+      --rose-deep: #c96f98;
+      --lavender: #b79fd6;
+      --lavender-deep: #7f5ea8;
+      --text-main: #483254;
+      --text-soft: #755b84;
+      --glass: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --shadow: 0 20px 55px rgba(127, 94, 168, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 224, 238, 0.85), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(226, 211, 249, 0.9), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(255, 255, 255, 0.9), transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+    }
+
+    /* Снежинки на фоне */
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Новогодняя гирлянда сверху */
+    .garland {
+      position: fixed;
+      top: -6px;
+      left: 0;
+      right: 0;
+      height: 46px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-top: 8px;
+      position: relative;
+      animation: twinkle 2.8s infinite ease-in-out;
+    }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 4px;
+      width: 2px;
+      height: 9px;
+      background: rgba(155, 130, 178, 0.35);
+    }
+    .bulb:nth-child(4n+1) { background: #fff7e6; box-shadow: 0 0 14px #ffe0a3; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd4e5; box-shadow: 0 0 14px #ff9ec4; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+3) { background: #e6d6ff; box-shadow: 0 0 14px #c7a6ff; animation-delay: 1.4s; }
+    .bulb:nth-child(4n)   { background: #ffffff; box-shadow: 0 0 14px #e8d8ff; animation-delay: 2.1s; }
+    .bulb:nth-child(even) { margin-top: 20px; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lavender-deep);
+      box-shadow: 0 6px 20px rgba(127, 94, 168, 0.1);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0 0 10px;
+      background: linear-gradient(135deg, var(--rose-deep), var(--lavender-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 20px rgba(255, 255, 255, 0.65);
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-style: italic;
+      color: var(--text-soft);
+      margin: 0 auto 28px;
+      max-width: 560px;
+    }
+
+    /* Основная карточка */
+    .stage {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 28px 22px 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 680px) {
+      .stage {
+        grid-template-columns: 270px 1fr;
+        padding: 36px 34px;
+        text-align: left;
+      }
+    }
+
+    /* Стеклянная банка */
+    .jar-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .jar-button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .jar-button:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .jar-button.shake {
+      animation: jarShake 0.55s ease;
+    }
+
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-6deg); }
+      45% { transform: rotate(6deg); }
+      70% { transform: rotate(-3deg); }
+      85% { transform: rotate(3deg); }
+    }
+
+    .jar-svg {
+      width: 220px;
+      height: 275px;
+      filter: drop-shadow(0 18px 26px rgba(127, 94, 168, 0.22));
+    }
+
+    .jar-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+      letter-spacing: 0.03em;
+    }
+
+    /* Правая колонка с запиской */
+    .note-area {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 680px) {
+      .note-area {
+        align-items: stretch;
+      }
+    }
+
+    .progress-wrap {
+      width: 100%;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--lavender-deep);
+      margin-bottom: 7px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      width: 100%;
+      background: rgba(183, 159, 214, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose), var(--lavender-deep));
+      transition: width 0.5s ease;
+    }
+
+    .note-card {
+      position: relative;
+      width: 100%;
+      min-height: 195px;
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(251, 242, 250, 0.92));
+      border: 1px solid rgba(227, 167, 192, 0.45);
+      box-shadow: 0 12px 30px rgba(201, 111, 152, 0.12), inset 0 0 0 6px rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .note-card.pop {
+      animation: notePop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes notePop {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .note-number {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .note-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.38rem, 2.8vw, 1.78rem);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .note-ornament {
+      margin-top: 12px;
+      font-size: 16px;
+      color: var(--lavender);
+      letter-spacing: 0.35em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    @media (min-width: 680px) {
+      .actions {
+        justify-content: flex-start;
+      }
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose-deep), var(--lavender-deep));
+      box-shadow: 0 10px 24px rgba(173, 102, 162, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(173, 102, 162, 0.4);
+    }
+
+    .btn-soft {
+      color: var(--lavender-deep);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(183, 159, 214, 0.5);
+    }
+
+    .btn-soft:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .footer-wish {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--text-soft);
+    }
+
+    /* Модальное окно со списком открытых причин */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(72, 50, 84, 0.32);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 20;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 82vh;
+      background: linear-gradient(180deg, #fffafd, #f5effa);
+      border-radius: 26px;
+      border: 1px solid #fff;
+      box-shadow: 0 24px 60px rgba(72, 50, 84, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(183, 159, 214, 0.25);
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--lavender-deep);
+      margin: 0;
+    }
+
+    .close-btn {
+      background: rgba(227, 167, 192, 0.22);
+      border: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .opened-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(227, 167, 192, 0.35);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+
+    .opened-item small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 4px;
+    }
+
+    .opened-item p {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <main class="wrapper">
+    <div class="badge">❄ С любовью к Новому году ❄</div>
+    <h1>100 причин, почему Вы — самая лучшая мама</h1>
+    <p class="subtitle">
+      Маленькая новогодняя баночка, в которой бережно собраны тепло, благодарность и самые добрые слова для Вас.
+    </p>
+
+    <section class="stage">
+      <div class="jar-area">
+        <button class="jar-button" id="jarBtn" title="Нажмите, чтобы достать записочку">
+          <svg class="jar-svg" viewBox="0 0 220 275" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+                <stop offset="45%" stop-color="#f5e6f7" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#d7c2f0" stop-opacity="0.62" />
+              </linearGradient>
+              <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d594b3" />
+                <stop offset="50%" stop-color="#f4c7da" />
+                <stop offset="100%" stop-color="#b48fd6" />
+              </linearGradient>
+            </defs>
+
+            <!-- Бантик на крышке -->
+            <path d="M110 42 C82 14, 52 26, 66 50 C76 62, 98 52, 110 48 Z" fill="#e09bb9" opacity="0.92"/>
+            <path d="M110 42 C138 14, 168 26, 154 50 C144 62, 122 52, 110 48 Z" fill="#b796da" opacity="0.92"/>
+            <path d="M104 49 L86 86 L99 80 L108 55 Z" fill="#d88cad"/>
+            <path d="M116 49 L134 86 L121 80 L112 55 Z" fill="#a884cf"/>
+
+            <!-- Крышка -->
+            <rect x="64" y="42" width="92" height="22" rx="10" fill="url(#lidGrad)" stroke="#fff" stroke-width="2"/>
+            <rect x="74" y="64" width="72" height="12" rx="4" fill="#efe2f5" stroke="#fff" stroke-width="1.5"/>
+
+            <!-- Стекло банки -->
+            <path d="M68 76 Q56 76 50 92 L32 132 Q24 150 24 176 L24 226 Q24 256 62 256 L158 256 Q196 256 196 226 L196 176 Q196 150 188 132 L170 92 Q164 76 152 76 Z"
+                  fill="url(#glassBody)" stroke="#ffffff" stroke-width="3.5" />
+
+            <!-- Контейнер для записочек -->
+            <g id="jarNotes"></g>
+
+            <!-- Этикетка -->
+            <rect x="58" y="138" width="104" height="62" rx="14" fill="rgba(255,255,255,0.88)" stroke="rgba(201,111,152,0.45)" stroke-width="1.5"/>
+            <text x="110" y="164" text-anchor="middle" font-family="Great Vibes, cursive" font-size="25" fill="#7f5ea8">Для мамы</text>
+            <text x="110" y="185" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9.5" letter-spacing="1.4" fill="#c96f98">100 ПРИЧИН</text>
+
+            <!-- Блики стекла -->
+            <path d="M46 144 Q38 176 42 222" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M174 148 Q180 168 179 186" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="jar-hint">Нажмите на баночку или кнопку ниже</div>
+      </div>
+
+      <div class="note-area">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="counterText">Открыто: 0 из 100</span>
+            <span id="percentText">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <article class="note-card" id="noteCard">
+          <div class="note-number" id="noteNumber">Новогоднее послание</div>
+          <p class="note-text" id="noteText">
+            Пусть этот год принесёт Вам спокойствие, улыбки и нежность. Нажмите «Достать причину», чтобы открыть первую записочку.
+          </p>
+          <div class="note-ornament">✦ ❄ ✦</div>
+        </article>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="drawBtn">Достать причину ✨</button>
+          <button class="btn btn-soft" id="listBtn">Открытые записки</button>
+          <button class="btn btn-soft" id="resetBtn">Начать заново</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-wish">
+      Спасибо Вам за каждый день, за Ваше доброе сердце и тепло, которое всегда согревает. С Новым годом!
+    </p>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Ваши открытые записочки</h2>
+        <button class="close-btn" id="closeModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const reasons = [
+      "За Вашу тёплую улыбку, от которой сразу становится спокойно и уютно на душе.",
+      "За то, что Вы всегда чувствуете моё настроение даже без лишних слов.",
+      "За Ваше безграничное терпение, мудрость и мягкость в любой ситуации.",
+      "За то, что рядом с Вами любой зимний вечер становится по-настоящему праздничным.",
+      "За Вашу заботу о мелочах, которые делают жизнь красивой и доброй.",
+      "За то, что Вы всегда верите в меня, даже когда я сама начинаю сомневаться.",
+      "За Ваши добрые глаза, в которых всегда можно найти поддержку и понимание.",
+      "За то, что Вы учите меня оставаться честной, сильной и чуткой.",
+      "За Ваш прекрасный вкус и умение создавать вокруг себя атмосферу уюта.",
+      "За то, что Вы никогда не жалеете тёплых слов и ласковых объятий.",
+      "За Вашу искреннюю радость моим маленьким и большим победам.",
+      "За то, что Вы всегда находите правильные слова, когда мне грустно или трудно.",
+      "За Вашу силу духа, которой я тихо восхищаюсь каждый день.",
+      "За то, что Вы превращаете обычные дни в светлые воспоминания.",
+      "За Ваше доброе сердце, в котором хватает места и нежности для всех близких.",
+      "За то, что Вы всегда выслушиваете до конца, не перебивая и не осуждая.",
+      "За Ваши руки, которые умеют утешить лучше любых лекарств.",
+      "За то, что рядом с Вами хочется становиться лучше, добрее и мудрее.",
+      "За Ваше чувство юмора, которое спасает даже в самые хмурые дни.",
+      "За то, что Вы подарили мне жизнь и показали, как много в мире света.",
+      "За Вашу щедрость души и готовность всегда прийти на помощь.",
+      "За то, что Вы остаётесь собой — настоящей, светлой и неповторимой.",
+      "За Ваши советы, к которым всегда возвращаешься со временем и понимаешь, как Вы были правы.",
+      "За то, что с Вами можно говорить обо всём на свете — и смеяться, и молчать.",
+      "За Вашу любовь, которая не зависит от обстоятельств и всегда согревает.",
+      "За то, что Вы учите ценить простые радости: тёплый чай, снег за окном, тишину.",
+      "За Вашу нежность, которую невозможно ни с чем сравнить.",
+      "За то, что Вы бережёте семейные традиции и делаете праздники волшебными.",
+      "За Вашу красоту — и внешнюю, и внутреннюю, которая светится изнутри.",
+      "За то, что Вы всегда желаете мне только самого лучшего и искреннего счастья.",
+      "За Ваш спокойный голос, который мгновенно снимает любую тревогу.",
+      "За то, что Вы умеете прощать и видеть в людях хорошее.",
+      "За Вашу трудолюбие и то, как много Вы делаете для нашей семьи.",
+      "За то, что рядом с Вами дом всегда остаётся самым родным местом на земле.",
+      "За Вашу искреннюю заботу о моём здоровье, сне и настроении.",
+      "За то, что Вы никогда не отказываетесь поддержать мои смелые мечты.",
+      "За Ваше умение находить выход даже там, где кажется, что его нет.",
+      "За то, что Вы дарите ощущение безопасности в этом огромном мире.",
+      "За Вашу чуткость к моим переживаниям, даже самым тихим и скрытым.",
+      "За то, что с Вами хочется встречать каждый Новый год и загадывать желания.",
+      "За Вашу доброту, которую чувствуют все, кто с Вами знаком.",
+      "За то, что Вы умеете радоваться снегу, гирляндам и красивым мелочам.",
+      "За Вашу мудрую выдержку в непростые минуты.",
+      "За то, что Вы всегда оставляете в моей жизни место для чуда.",
+      "За Ваши объятия, в которых исчезают все страхи и усталость.",
+      "За то, что Вы показываете пример достойной, светлой и сильной женщины.",
+      "За Ваше умение слушать сердцем, а не только ушами.",
+      "За то, что Вы радуетесь, когда я улыбаюсь, и делаете всё для этого.",
+      "За Вашу поддержку в дни, когда ничего не получается с первого раза.",
+      "За то, что Вы всегда рядом — и мысленно, и на самом деле.",
+      "Пусть в новом году Ваша душа всегда будет наполнена миром и лёгкостью.",
+      "Пусть каждый Ваш день начинается с улыбки, хорошего самочувствия и нежности.",
+      "Желаю Вам, чтобы рядом всегда были только добрые и благодарные люди.",
+      "Пусть в Вашем доме всегда пахнет уютом, свежестью и праздником.",
+      "За то, что Вы научили меня любить и беречь тех, кто дорог.",
+      "За Вашу неповторимую теплоту, которая чувствуется даже на расстоянии.",
+      "За то, что Вы никогда не устаёте дарить свет окружающим.",
+      "Пусть в наступающем году сбудутся самые заветные Ваши желания.",
+      "Желаю Вам крепчайшего здоровья, бодрости и долгих счастливых лет.",
+      "Пусть у Вас всегда будет время на отдых, любимые занятия и тихие радости.",
+      "За то, что с Вами легко быть настоящей и не бояться ошибиться.",
+      "За Вашу верность, честность и чистоту намерений.",
+      "За то, что Вы украшаете этот мир одним своим присутствием.",
+      "Пусть каждый зимний день дарит Вам сказочное настроение и тепло.",
+      "За Вашу бесконечную веру в добро и светлое будущее.",
+      "За то, что Вы всегда помните важные даты и маленькие детали моей жизни.",
+      "Пусть в новом году Вас ждут только приятные сюрпризы и хорошие новости.",
+      "За Вашу лёгкость и умение создавать праздник из ничего.",
+      "За то, что Вы всегда стараетесь сделать так, чтобы всем вокруг было комфортно.",
+      "Желаю Вам много солнечных дней — и за окном, и внутри Вашего сердца.",
+      "За Ваше умение обнять так, что сразу становится легче дышать.",
+      "За то, что Вы остаётесь для меня самым главным примером доброты.",
+      "Пусть Ваша улыбка в новом году сияет ещё чаще и ярче.",
+      "За Ваши тёплые пожелания, которые всегда словно оберегают меня.",
+      "За то, что Вы так бережно храните всё светлое, что есть в нашей семье.",
+      "Желаю Вам вдохновения, спокойных вечеров и самого сладкого сна.",
+      "За то, что Вы никогда не обесцениваете мои чувства и мечты.",
+      "За Ваше благородство, такт и душевную красоту.",
+      "Пусть все тревоги останутся в старом году, а в новом будет только свет.",
+      "За то, что Вы — тот самый человек, к которому всегда хочется вернуться.",
+      "За Вашу заботу, которую нельзя измерить никакими словами.",
+      "Пусть судьба будет к Вам такой же доброй и щедрой, как Вы ко всем.",
+      "За то, что Вы всегда находите для меня время, даже когда очень устали.",
+      "За Ваше терпение к моим капризам, спешке и переживаниям.",
+      "Желаю Вам, чтобы каждый день приносил повод сказать: «Как хорошо жить!»",
+      "За то, что Ваше сердце остаётся молодым, тёплым и открытым.",
+      "За Вашу способность поддержать одним взглядом и тихим словом.",
+      "Пусть в Вашей жизни будет много путешествий, красоты и радостных встреч.",
+      "За то, что Вы учите меня благодарности и уважению к себе и другим.",
+      "За Ваше обаяние и мягкий свет, который притягивает всё хорошее.",
+      "Пусть в новом году Вам всегда сопутствует удача и спокойная уверенность.",
+      "За то, что Вы делаете мою жизнь наполненной любовью и смыслом.",
+      "За каждую минуту, проведённую рядом с Вами, — они бесценны.",
+      "Желаю Вам, чтобы Ваши глаза всегда светились от счастья, а не от усталости.",
+      "За то, что Вы — самая нежная, мудрая и заботливая мама на свете.",
+      "За все Ваши старания, бессонные ночи и безграничную материнскую любовь.",
+      "Пусть это новогоднее чудо обязательно коснётся Вас и исполнит мечту.",
+      "За то, что даже спустя годы Вы остаётесь моей главной опорой.",
+      "Спасибо Вам за всё, что Вы для меня сделали, делаете и просто за то, что Вы есть.",
+      "Вы — самая лучшая мама. Я бесконечно Вас люблю, ценю и благодарю всем сердцем! С Новым годом!"
+    ];
+
+    const STORAGE_KEY = 'mom_100_reasons_opened_v1';
+    let openedIndices = [];
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) openedIndices = saved;
+    } catch (e) {
+      openedIndices = [];
+    }
+
+    const jarBtn = document.getElementById('jarBtn');
+    const drawBtn = document.getElementById('drawBtn');
+    const listBtn = document.getElementById('listBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const noteCard = document.getElementById('noteCard');
+    const noteNumber = document.getElementById('noteNumber');
+    const noteText = document.getElementById('noteText');
+    const counterText = document.getElementById('counterText');
+    const percentText = document.getElementById('percentText');
+    const progressFill = document.getElementById('progressFill');
+    const jarNotes = document.getElementById('jarNotes');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+
+    function renderJarNotes() {
+      const colors = ['#f7c6db', '#e2d1f7', '#fff2fa', '#e8b6cf', '#ccb6ea', '#ffffff'];
+      const remaining = Math.max(0, reasons.length - openedIndices.length);
+      const countToShow = Math.min(28, Math.ceil(remaining / 3.6));
+      jarNotes.innerHTML = '';
+
+      for (let i = 0; i < countToShow; i++) {
+        const row = Math.floor(i / 7);
+        const col = i % 7;
+        const x = 44 + col * 19 + (row % 2) * 5;
+        const y = 232 - row * 18 - ((i * 7) % 6);
+        const rot = ((i * 29) % 44) - 22;
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', '22');
+        rect.setAttribute('height', '11');
+        rect.setAttribute('rx', '4');
+        rect.setAttribute('fill', colors[i % colors.length]);
+        rect.setAttribute('stroke', 'rgba(127,94,168,0.22)');
+        rect.setAttribute('stroke-width', '0.8');
+        rect.setAttribute('transform', `rotate(${rot} ${x + 11} ${y + 5.5})`);
+        jarNotes.appendChild(rect);
+      }
+    }
+
+    function updateProgress() {
+      const count = openedIndices.length;
+      const pct = Math.round((count / reasons.length) * 100);
+      counterText.textContent = `Открыто: ${count} из ${reasons.length}`;
+      percentText.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      renderJarNotes();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(openedIndices));
+      } catch (e) {}
+    }
+
+    function drawReason() {
+      jarBtn.classList.remove('shake');
+      void jarBtn.offsetWidth;
+      jarBtn.classList.add('shake');
+
+      const available = [];
+      for (let i = 0; i < reasons.length; i++) {
+        if (!openedIndices.includes(i)) available.push(i);
+      }
+
+      if (available.length === 0) {
+        noteNumber.textContent = 'Все 100 записочек открыты';
+        noteText.textContent = 'Вы прочитали все 100 причин! Спасибо Вам за любовь и тепло. Можно перечитать их в списке или начать заново.';
+        animateCard();
+        return;
+      }
+
+      const idx = available[Math.floor(Math.random() * available.length)];
+      openedIndices.push(idx);
+      saveState();
+
+      noteNumber.textContent = `Причина № ${idx + 1}`;
+      noteText.textContent = reasons[idx];
+      animateCard();
+      updateProgress();
+    }
+
+    function animateCard() {
+      noteCard.classList.remove('pop');
+      void noteCard.offsetWidth;
+      noteCard.classList.add('pop');
+    }
+
+    function openListModal() {
+      modalBody.innerHTML = '';
+      if (openedIndices.length === 0) {
+        modalBody.innerHTML = '<div class="empty-msg">Пока ни одной записочки не открыто — нажмите на баночку ✨</div>';
+      } else {
+        openedIndices.forEach((idx, order) => {
+          const item = document.createElement('div');
+          item.className = 'opened-item';
+          item.innerHTML = `<small>Записка #${order + 1} · Причина № ${idx + 1}</small><p>${reasons[idx]}</p>`;
+          modalBody.appendChild(item);
+        });
+      }
+      modalBackdrop.classList.add('open');
+    }
+
+    jarBtn.addEventListener('click', drawReason);
+    drawBtn.addEventListener('click', drawReason);
+    listBtn.addEventListener('click', openListModal);
+    closeModal.addEventListener('click', () => modalBackdrop.classList.remove('open'));
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (openedIndices.length === 0) return;
+      if (confirm('Очистить прогресс и наполнить баночку заново?')) {
+        openedIndices = [];
+        saveState();
+        noteNumber.textContent = 'Новогоднее послание';
+        noteText.textContent = 'Баночка снова полна! Нажмите «Достать причину», чтобы открыть первую записочку.';
+        animateCard();
+        updateProgress();
+      }
+    });
+
+    // Восстановление последней открытой записки
+    if (openedIndices.length > 0) {
+      const last = openedIndices[openedIndices.length - 1];
+      noteNumber.textContent = `Причина № ${last + 1}`;
+      noteText.textContent = reasons[last];
+    }
+    updateProgress();
+
+    // Плавный снег на canvas
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let W, H, flakes = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      resize();
+      flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2.8 + 1,
+        s: Math.random() * 0.7 + 0.35,
+        d: Math.random() * 1.4 - 0.7,
+        o: Math.random() * 0.55 + 0.3
+      }));
+    }
+
+    function snowLoop() {
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.o})`;
+        ctx.fill();
+
+        f.y += f.s;
+        f.x += Math.sin(f.y * 0.01) * 0.4 + f.d * 0.2;
+        if (f.y > H + 10) {
+          f.y = -10;
+          f.x = Math.random() * W;
+        }
+      }
+      requestAnimationFrame(snowLoop);
+    }
+
+    window.addEventListener('resize', resize);
+    initSnow();
+    snowLoop();
+  </script>
+</body>
+</html>
